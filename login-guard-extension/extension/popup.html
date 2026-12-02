@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Login Guard</title>
+<style>
+  body{font:14px system-ui,sans-serif;width:320px;margin:0;padding:14px;color:#222}
+  h1{font-size:16px;margin:0 0 10px}
+  input[type=text],input[type=password]{width:100%;box-sizing:border-box;padding:7px;margin:4px 0;border:1px solid #bbb;border-radius:6px}
+  textarea{width:100%;box-sizing:border-box;height:60px;padding:7px;border:1px solid #bbb;border-radius:6px;font:13px system-ui}
+  button{padding:7px 12px;border:0;border-radius:6px;background:#4b2a6b;color:#fff;cursor:pointer}
+  button.x{background:#b00020;padding:3px 8px}
+  ul{list-style:none;padding:0;margin:8px 0}
+  li{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eee;word-break:break-all}
+  .msg{color:#b00020;min-height:16px;font-size:12px}
+  .row{display:flex;gap:6px;align-items:center}
+  hr{border:0;border-top:1px solid #ddd;margin:12px 0}
+  small{color:#666}
+</style></head>
+<body>
+  <h1>Login Guard</h1>
+  <div id="lock" hidden>
+    <small>Enter your PIN to manage the block list.</small>
+    <input type="password" id="unlockPin" placeholder="PIN">
+    <button id="unlockBtn">Unlock</button>
+  </div>
+  <div id="main" hidden>
+    <label class="row"><input type="checkbox" id="enabled"> Protection enabled</label>
+    <hr>
+    <b>Blocked users</b>
+    <ul id="list"></ul>
+    <div class="row"><input type="text" id="newUser" placeholder="email or user ID"><button id="add">Add</button></div>
+    <hr>
+    <b>Websites</b><br><small>One per line. Leave empty to apply on ALL websites.</small>
+    <textarea id="sitesText" placeholder="example.com"></textarea>
+    <div class="row"><button id="saveSites">Save sites</button><button id="addSite">Add current site</button></div>
+    <hr>
+    <label class="row"><input type="checkbox" id="autoLearn"> Auto-learn error format from real failed logins</label>
+    <small>Copies the site's own error look; the message is always what you set below.</small>
+    <ul id="formatsList"></ul>
+    <hr>
+    <b>Message shown to blocked user</b>
+    <input type="text" id="msgText" placeholder="Error message">
+    <button id="saveMsg">Save message</button>
+    <hr>
+    <b>PIN lock</b><br><small id="pinState"></small>
+    <input type="password" id="newPin" placeholder="New PIN (min 4 characters)">
+    <div class="row"><button id="setPin">Save PIN</button><button id="clearPin" class="x">Remove PIN</button></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <script src="popup.js"></script>
+</body></html>
